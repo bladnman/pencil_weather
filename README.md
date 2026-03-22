@@ -4,9 +4,7 @@ A mobile-first weather app focused on hourly precipitation forecasting. The enti
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4)
 
-<p align="center">
-  <img src="docs/hero.png" alt="Pencil Weather — Clear in Honolulu, Rain in Portland, Storm in Tokyo" width="720" />
-</p>
+![Pencil Weather — Clear in Honolulu, Rain in Portland, Storm in Tokyo](docs/hero.png)
 
 ## What It Does
 
