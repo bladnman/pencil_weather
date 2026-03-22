@@ -2,9 +2,9 @@
 
 A mobile-first weather app focused on hourly precipitation forecasting. The entire UI transforms based on rain intensity — background color, particle effects, text tone, and bar chart styling all respond to a single input: rain probability.
 
-Next.js TypeScript Tailwind CSS
+![Next.js](https://img.shields.io/badge/Next.js-14-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4)
 
-Pencil Weather — Clear in Honolulu, Rain in Portland, Storm in Tokyo
+![Pencil Weather — Clear in Honolulu, Rain in Portland, Storm in Tokyo](docs/hero.png)
 
 ## What It Does
 
