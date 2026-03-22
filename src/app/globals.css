@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Background colors by intensity */
+  --bg-clear: #F0F4F8;
+  --bg-drizzle: #DCEAF5;
+  --bg-moderate: #B8D4EA;
+  --bg-heavy: #8ABED8;
+  --bg-storm: #5A96B8;
+
+  /* Accent colors */
+  --accent-drizzle: #4A9FD4;
+  --accent-moderate: #0A4D8C;
+  --accent-heavy: #07396E;
+  --accent-storm: #3A1F8C;
+
+  /* Bar fills */
+  --bar-fill-low: #B4D7F0;
+  --bar-fill-moderate: #5BA3D9;
+  --bar-fill-high: #2878B5;
+  --bar-fill-storm: #1B4F8C;
+  --bar-gradient-top: #3B9BFF;
+  --bar-gradient-bottom: #1B7AE4;
+  --bar-peak-amber: #F59E0B;
+  --bar-peak-red: #EF4444;
+
+  /* Bar dimensions */
+  --bar-width-default: 44px;
+  --bar-width-peak: 52px;
+
+  /* Text */
+  --text-heading: #1A1A1A;
+  --text-primary: #000000;
+  --text-secondary: #71717A;
+  --text-muted: #A1A1AA;
+  --text-on-dark: #FFFFFF;
+
+  /* Cards & surfaces */
+  --card-bg: #FFFFFF;
+  --card-surface: #F8FAFB;
+  --outlook-card-bg: #E8F1FD;
+
+  /* Spacing */
+  --spacing-screen-padding-h: 24px;
+  --spacing-screen-padding-bottom: 32px;
+  --spacing-section-gap: 28px;
+  --spacing-card-gap: 12px;
+  --spacing-card-padding: 16px;
+  --spacing-inner-gap: 6px;
+  --spacing-bar-gap: 8px;
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-size-hero: 80px;
+  --font-size-h1: 28px;
+  --font-size-h2: 20px;
+  --font-size-h3: 16px;
+  --font-size-body: 14px;
+  --font-size-label: 13px;
+  --font-size-caption: 12px;
+  --font-size-small: 11px;
+
+  /* Radii */
+  --radius-screen: 40px;
+  --radius-card: 16px;
+  --radius-card-inner: 12px;
+  --radius-chart-bg: 8px;
+  --radius-bar-default: 12px;
+  --radius-bar-low: 6px;
+  --radius-bar-peak: 14px;
+
+  /* Screen */
+  --screen-width: 393px;
+  --screen-height: 852px;
+  --statusbar-height: 62px;
+
+  /* Particles */
+  --particle-blue-1: #1B7AE4;
+  --particle-blue-2: #3B9BFF;
+
+  /* Icon */
+  --icon-color: #2E7DD1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a2e;
+  min-height: 100dvh;
+}
+
+/* Rain particle animation — diagonal fall */
+@keyframes rainFall {
+  0% {
+    transform: translate(0, -20px);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.4);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.4);
+  }
+  100% {
+    transform: translate(var(--particle-drift, 100px), 800px);
+    opacity: 0;
+  }
+}
+
+.rain-drop {
+  position: absolute;
+  border-radius: 50%;
+  animation: rainFall var(--particle-duration, 2s) linear infinite;
+  animation-delay: var(--particle-delay, 0s);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Snow particle animation — slower, with gentle horizontal wobble */
+@keyframes snowFall {
+  0% {
+    transform: translate(0, -10px);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.6);
+  }
+  25% {
+    transform: translate(calc(var(--particle-drift, 60px) * 0.25 + 15px), 200px);
+  }
+  50% {
+    transform: translate(calc(var(--particle-drift, 60px) * 0.5 - 10px), 400px);
+  }
+  75% {
+    transform: translate(calc(var(--particle-drift, 60px) * 0.75 + 12px), 600px);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.6);
+  }
+  100% {
+    transform: translate(var(--particle-drift, 60px), 800px);
+    opacity: 0;
+  }
+}
+
+.snow-flake {
+  position: absolute;
+  border-radius: 50%;
+  animation: snowFall var(--particle-duration, 4s) linear infinite;
+  animation-delay: var(--particle-delay, 0s);
+  will-change: transform, opacity;
+  pointer-events: none;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+}
